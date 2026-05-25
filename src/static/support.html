@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support - AKATSUKI</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <nav class="nav" aria-label="Primary">
+          <a class="brand" href="/"><span class="brand__mark">A</span><span class="brand__name">AKATSUKI <span class="brand__sub">Fraud Detection</span></span></a>
+          <button class="nav-toggle" type="button" aria-label="Open navigation">Menu</button>
+          <div class="nav-links">
+            <a href="/">Solutions</a>
+            <a href="/detect.html">Live Detection</a>
+            <a href="/records.html">Database</a>
+            <a href="/about.html">Resources</a>
+            <a class="is-active" href="/support.html">Support</a>
+          </div>
+          <div class="nav-actions">
+            <a class="button button--outline whatsapp-link" href="https://wa.me/">WhatsApp</a>
+            <a class="button button--primary" href="/detect.html">Run Demo</a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div>
+            <p class="eyebrow">Customer support</p>
+            <h1>Fast help for suspicious card activity.</h1>
+            <p class="lead">
+              Save your support request in the AKATSUKI database and open WhatsApp with a ready message
+              for faster follow-up.
+            </p>
+            <div class="support-actions">
+              <a class="button button--whatsapp whatsapp-link" href="https://wa.me/">Message on WhatsApp</a>
+              <span>Support number: <strong data-support-phone>loading</strong></span>
+            </div>
+          </div>
+          <div class="page-hero__image">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Customer support desk with laptop" />
+          </div>
+        </section>
+
+        <section class="section section--tight">
+          <div class="support-layout">
+            <div class="support-list">
+              <article class="support-card">
+                <strong>Fraud alert help</strong>
+                <p>Share the transaction ID, card last four digits, and risk status for immediate review.</p>
+              </article>
+              <article class="support-card">
+                <strong>Database support</strong>
+                <p>Ask for help with saved records, CSV export, filters, and suspicious transaction reports.</p>
+              </article>
+              <article class="support-card">
+                <strong>Integration guidance</strong>
+                <p>Use the backend API flow as a base for connecting a payment form or admin dashboard.</p>
+              </article>
+            </div>
+
+            <div class="panel panel--form">
+              <div class="section-heading">
+                <p class="eyebrow">Open a request</p>
+                <h2>Contact AKATSUKI support</h2>
+              </div>
+              <form id="supportForm" class="form">
+                <label>Name<input name="name" placeholder="Your name" required /></label>
+                <label>Email<input name="email" type="email" placeholder="you@example.com" required /></label>
+                <label>Phone or WhatsApp<input name="phone" placeholder="+91 98765 43210" required /></label>
+                <label>Topic<select name="topic"><option>Fraud alert</option><option>Database records</option><option>CSV export</option><option>Technical support</option><option>Partnership</option></select></label>
+                <label class="full">Message<textarea name="message" placeholder="Tell us what happened..." required></textarea></label>
+                <button class="button button--primary form__submit" type="submit">Send and Open WhatsApp</button>
+              </form>
+              <div id="notice" class="notice" role="status"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">Help center</p>
+            <h2>Common questions</h2>
+          </div>
+          <div class="faq-grid">
+            <article class="faq-item"><h3>What should I send for a fraud review?</h3><p>Send the transaction ID, customer name, card last four digits, merchant, amount, and risk status.</p></article>
+            <article class="faq-item"><h3>Where are requests stored?</h3><p>Support requests are saved in the same SQLite database under the support requests table.</p></article>
+            <article class="faq-item"><h3>Can records be exported?</h3><p>The transaction ledger can be downloaded as a CSV file from the database page.</p></article>
+            <article class="faq-item"><h3>Can WhatsApp number be changed?</h3><p>The support number is configured in the backend constant named SUPPORT_WHATSAPP_NUMBER.</p></article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__inner">
+          <div>
+            <a class="brand" href="/"><span class="brand__mark">A</span><span class="brand__name">AKATSUKI <span class="brand__sub">Fraud Detection</span></span></a>
+            <p>Support requests are stored, and WhatsApp opens with a ready message for quick response.</p>
+          </div>
+          <div class="footer__links"><a href="/detect.html">Detection</a><a href="/records.html">Records</a></div>
+        </div>
+      </footer>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

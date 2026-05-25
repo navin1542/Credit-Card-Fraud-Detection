@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resources - AKATSUKI</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <nav class="nav" aria-label="Primary">
+          <a class="brand" href="/"><span class="brand__mark">A</span><span class="brand__name">AKATSUKI <span class="brand__sub">Fraud Detection</span></span></a>
+          <button class="nav-toggle" type="button" aria-label="Open navigation">Menu</button>
+          <div class="nav-links">
+            <a href="/">Solutions</a>
+            <a href="/detect.html">Live Detection</a>
+            <a href="/records.html">Database</a>
+            <a class="is-active" href="/about.html">Resources</a>
+            <a href="/support.html">Support</a>
+          </div>
+          <div class="nav-actions">
+            <a class="button button--outline whatsapp-link" href="https://wa.me/">WhatsApp</a>
+            <a class="button button--primary" href="/detect.html">Run Demo</a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div>
+            <p class="eyebrow">Fraud intelligence resources</p>
+            <h1>Understand the signals behind every alert.</h1>
+            <p class="lead">
+              AKATSUKI uses transparent risk rules so analysts can see why a transaction is safe,
+              needs review, or should be treated as a fraud alert.
+            </p>
+          </div>
+          <div class="page-hero__image">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Security operations team reviewing data" />
+          </div>
+        </section>
+
+        <section class="section section--tight">
+          <div class="section-heading">
+            <p class="eyebrow">Backend architecture</p>
+            <h2>Simple, real, and easy to explain.</h2>
+          </div>
+          <div class="explain-grid">
+            <article class="explain-card">
+              <h3>Python server</h3>
+              <p>HTTP routes serve the website, receive JSON form data, calculate risk, and return API responses.</p>
+            </article>
+            <article class="explain-card">
+              <h3>SQLite database</h3>
+              <p>Transactions and support requests are stored locally with automatic table creation.</p>
+            </article>
+            <article class="explain-card">
+              <h3>Frontend pages</h3>
+              <p>Pages use fetch requests for stats, saved records, fraud scoring, support requests, and WhatsApp links.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="band">
+          <div class="section split">
+            <div>
+              <p class="eyebrow">Risk model</p>
+              <h2>Readable scoring for project and portfolio use.</h2>
+              <p class="lead">
+                The scoring engine adds risk when payment behavior becomes unusual. Large amounts,
+                abnormal spending ratio, fast transaction velocity, far-away locations, untrusted devices,
+                online channels, high-risk merchant categories, and chargeback history all affect the final score.
+              </p>
+              <div class="inline-actions">
+                <a class="button button--primary" href="/detect.html">Try the Scanner</a>
+                <a class="button button--outline" href="/records.html">Open Database</a>
+              </div>
+            </div>
+            <div class="resource-list">
+              <div class="resource-item"><span>Safe</span><h3>0 to 39</h3><p>Normal pattern with low fraud indicators.</p></div>
+              <div class="resource-item"><span>Review</span><h3>40 to 69</h3><p>Some risky signals require manual verification.</p></div>
+              <div class="resource-item"><span>Fraud Alert</span><h3>70 to 100</h3><p>High-risk transaction should be blocked or verified immediately.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">Production path</p>
+            <h2>What a real bank-grade version would add.</h2>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card"><div class="feature-card__icon">ML</div><h3>Trained model</h3><p>Replace demo scoring with a trained fraud model using historical transaction labels.</p></article>
+            <article class="feature-card"><div class="feature-card__icon">API</div><h3>Payment integration</h3><p>Connect the transaction API to checkout, card issuing, or banking core systems.</p></article>
+            <article class="feature-card"><div class="feature-card__icon">SEC</div><h3>Security controls</h3><p>Add authentication, encryption, audit logs, role-based access, and compliance review.</p></article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__inner">
+          <div>
+            <a class="brand" href="/"><span class="brand__mark">A</span><span class="brand__name">AKATSUKI <span class="brand__sub">Fraud Detection</span></span></a>
+            <p>Transparent fraud detection logic, complete records, and support flow for a realistic project build.</p>
+          </div>
+          <div class="footer__links"><a href="/detect.html">Detection</a><a href="/records.html">Records</a><a href="/support.html">Support</a></div>
+        </div>
+      </footer>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

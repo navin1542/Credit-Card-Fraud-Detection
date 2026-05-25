@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live Detection - AKATSUKI</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <nav class="nav" aria-label="Primary">
+          <a class="brand" href="/"><span class="brand__mark">A</span><span class="brand__name">AKATSUKI <span class="brand__sub">Fraud Detection</span></span></a>
+          <button class="nav-toggle" type="button" aria-label="Open navigation">Menu</button>
+          <div class="nav-links">
+            <a href="/">Solutions</a>
+            <a class="is-active" href="/detect.html">Live Detection</a>
+            <a href="/records.html">Database</a>
+            <a href="/about.html">Resources</a>
+            <a href="/support.html">Support</a>
+          </div>
+          <div class="nav-actions">
+            <a class="button button--outline whatsapp-link" href="https://wa.me/">WhatsApp</a>
+            <a class="button button--primary" href="/records.html">View Records</a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div>
+            <p class="eyebrow">Live transaction scanner</p>
+            <h1>Detect risky card payments in seconds.</h1>
+            <p class="lead">
+              Submit card transaction details and AKATSUKI will score the risk, assign a decision status,
+              explain the reasons, and save the complete record to the database.
+            </p>
+          </div>
+          <div class="page-hero__image">
+            <img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=1200&q=80" alt="Credit card payment terminal" />
+          </div>
+        </section>
+
+        <section class="section section--tight">
+          <div class="workspace">
+            <div class="panel panel--form">
+              <div class="section-heading">
+                <p class="eyebrow">Risk scanner</p>
+                <h2>New transaction</h2>
+              </div>
+              <form id="transactionForm" class="form">
+                <label>Cardholder<input name="cardholder" placeholder="Aarav Sharma" required /></label>
+                <label>Card last 4 digits<input name="card_last4" inputmode="numeric" maxlength="4" placeholder="4821" required /></label>
+                <label>Amount<input name="amount" type="number" min="1" step="0.01" placeholder="1250" required /></label>
+                <label>Average amount<input name="avg_amount" type="number" min="1" step="0.01" value="250" required /></label>
+                <label>Merchant<input name="merchant" placeholder="Skyline Travel" required /></label>
+                <label>Category<select name="category"><option>Electronics</option><option>Travel</option><option>Groceries</option><option>Food</option><option>Jewelry</option><option>Gift Cards</option><option>Other</option></select></label>
+                <label>Country<input name="country" placeholder="India" required /></label>
+                <label>City<input name="city" placeholder="Mumbai" required /></label>
+                <label>Channel<select name="channel"><option>Online</option><option>Card present</option><option>ATM</option><option>Wallet</option></select></label>
+                <label>Device trust<select name="device_trust"><option>Trusted device</option><option>New device</option><option>Unknown device</option></select></label>
+                <label>Transactions in 24h<input name="txn_count_24h" type="number" min="0" value="1" required /></label>
+                <label>Distance from usual location (km)<input name="distance_km" type="number" min="0" value="10" required /></label>
+                <label class="check"><input name="has_chargeback" type="checkbox" />Previous chargeback history</label>
+                <button class="button button--primary form__submit" type="submit">Analyze and Save</button>
+              </form>
+              <div id="notice" class="notice" role="status"></div>
+            </div>
+
+            <aside class="panel panel--result" id="resultCard">
+              <span class="risk-badge risk-badge--empty">Awaiting scan</span>
+              <strong id="riskScore">--</strong>
+              <p id="riskStatus">Enter transaction details to calculate risk.</p>
+              <ul id="riskReasons"></ul>
+              <div class="rules-list">
+                <div><span>0-39</span><strong>Safe</strong></div>
+                <div><span>40-69</span><strong>Manual Review</strong></div>
+                <div><span>70-100</span><strong>Fraud Alert</strong></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">Scoring signals</p>
+            <h2>How AKATSUKI decides risk.</h2>
+          </div>
+          <div class="explain-grid">
+            <article class="explain-card"><h3>Amount anomaly</h3><p>Large purchases and spending above the cardholder average increase risk.</p></article>
+            <article class="explain-card"><h3>Transaction velocity</h3><p>Many transactions in the last 24 hours can indicate testing or account takeover.</p></article>
+            <article class="explain-card"><h3>Location distance</h3><p>Payments far from normal activity receive additional risk weight.</p></article>
+            <article class="explain-card"><h3>Device trust</h3><p>New or unknown devices are treated as stronger fraud indicators.</p></article>
+            <article class="explain-card"><h3>Merchant category</h3><p>Travel, electronics, jewelry, and gift cards are higher-risk categories.</p></article>
+            <article class="explain-card"><h3>Chargeback history</h3><p>Previous chargebacks raise the score and make verification more important.</p></article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__inner">
+          <div>
+            <a class="brand" href="/"><span class="brand__mark">A</span><span class="brand__name">AKATSUKI <span class="brand__sub">Fraud Detection</span></span></a>
+            <p>Explainable fraud scoring with a complete database record for every decision.</p>
+          </div>
+          <div class="footer__links"><a href="/records.html">Records</a><a href="/support.html">Support</a></div>
+        </div>
+      </footer>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

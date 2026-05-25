@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Database Records - AKATSUKI</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <nav class="nav" aria-label="Primary">
+          <a class="brand" href="/"><span class="brand__mark">A</span><span class="brand__name">AKATSUKI <span class="brand__sub">Fraud Detection</span></span></a>
+          <button class="nav-toggle" type="button" aria-label="Open navigation">Menu</button>
+          <div class="nav-links">
+            <a href="/">Solutions</a>
+            <a href="/detect.html">Live Detection</a>
+            <a class="is-active" href="/records.html">Database</a>
+            <a href="/about.html">Resources</a>
+            <a href="/support.html">Support</a>
+          </div>
+          <div class="nav-actions">
+            <a class="button button--outline" href="/api/export">Export CSV</a>
+            <button id="refreshBtn" class="button button--primary" type="button">Refresh</button>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section class="page-hero">
+          <div>
+            <p class="eyebrow">Fraud records database</p>
+            <h1>Every decision saved with evidence.</h1>
+            <p class="lead">
+              Review all stored transactions, filter by risk status, search by customer or merchant,
+              and export the fraud ledger for reporting.
+            </p>
+          </div>
+          <div class="page-hero__image">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Analytics dashboard on screen" />
+          </div>
+        </section>
+
+        <section class="section section--tight">
+          <div class="metric-strip" aria-label="Database metrics">
+            <article class="metric-card"><span>Total records</span><strong data-stat="total">0</strong></article>
+            <article class="metric-card"><span>Fraud alerts</span><strong data-stat="fraud_alerts">0</strong></article>
+            <article class="metric-card"><span>Safe approvals</span><strong data-stat="safe">0</strong></article>
+            <article class="metric-card"><span>Total volume</span><strong data-stat="volume">$0</strong></article>
+          </div>
+        </section>
+
+        <section class="section live-dashboard">
+          <div class="section-heading">
+            <p class="eyebrow">Live graph dashboard</p>
+            <h2>Fraud trends from the saved database.</h2>
+          </div>
+          <div class="graph-showcase">
+            <img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1600&q=80" alt="Professional analytics graph dashboard" />
+            <div>
+              <span>Analytics view</span>
+              <strong>Live fraud, normal, and confidence signals in one protected dashboard.</strong>
+            </div>
+          </div>
+          <div class="chart-grid">
+            <article class="chart-card">
+              <div><span>Fraud vs Normal</span><strong id="statusChartValue">Live</strong></div>
+              <canvas id="statusChart" width="420" height="260" aria-label="Fraud versus normal chart"></canvas>
+            </article>
+            <article class="chart-card">
+              <div><span>Monthly Fraud Trend</span><strong id="trendChartValue">Tracking</strong></div>
+              <canvas id="trendChart" width="420" height="260" aria-label="Monthly fraud trend chart"></canvas>
+            </article>
+            <article class="chart-card">
+              <div><span>Accuracy Chart</span><strong id="accuracyChartValue">Confidence</strong></div>
+              <canvas id="accuracyChart" width="420" height="260" aria-label="Accuracy chart"></canvas>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="records-toolbar">
+            <div>
+              <p class="eyebrow">Transaction ledger</p>
+              <h2>Saved records <span id="recordCount">0</span></h2>
+            </div>
+            <div class="filters">
+              <input id="searchInput" placeholder="Search customer, merchant, city" />
+              <select id="statusFilter">
+                <option value="">All statuses</option>
+                <option>Fraud Alert</option>
+                <option>Review</option>
+                <option>Safe</option>
+              </select>
+              <a class="button button--secondary" href="/api/export">Download CSV</a>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Customer</th>
+                  <th>Card</th>
+                  <th>Merchant</th>
+                  <th>Amount</th>
+                  <th>Location</th>
+                  <th>Risk</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">Database fields</p>
+            <h2>What gets stored for every transaction.</h2>
+          </div>
+          <div class="explain-grid">
+            <article class="explain-card"><h3>Customer and card</h3><p>Cardholder name and masked card reference using the last four digits.</p></article>
+            <article class="explain-card"><h3>Transaction context</h3><p>Amount, merchant, category, country, city, payment channel, and device trust level.</p></article>
+            <article class="explain-card"><h3>Risk decision</h3><p>Score, final status, and readable reasons are stored for audit and review.</p></article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__inner">
+          <div>
+            <a class="brand" href="/"><span class="brand__mark">A</span><span class="brand__name">AKATSUKI <span class="brand__sub">Fraud Detection</span></span></a>
+            <p>SQLite-backed records, searchable filters, and CSV export for fraud operations.</p>
+          </div>
+          <div class="footer__links"><a href="/detect.html">Detection</a><a href="/support.html">Support</a></div>
+        </div>
+      </footer>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>AKATSUKI Credit Card Fraud Detection</title>
+
+  <link rel="preconnect" href="https://images.unsplash.com" />
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+
+<div class="page">
+
+  <header class="site-header">
+    <nav class="nav">
+
+      <a class="brand" href="/">
+        <span class="brand__mark">A</span>
+
+        <span class="brand__name">
+          AKATSUKI
+          <span class="brand__sub">
+            Credit Card Fraud Detection
+          </span>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a class="is-active" href="/">Solutions</a>
+        <a href="/detect.html">Live Detection</a>
+        <a href="/records.html">Database</a>
+        <a href="/about.html">Resources</a>
+        <a href="/support.html">Support</a>
+      </div>
+
+      <div class="nav-actions">
+        <a class="button button--outline" href="https://wa.me/8294929601">
+          WhatsApp
+        </a>
+
+        <a class="button button--primary" href="/detect.html">
+          Run Demo
+        </a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero">
+
+      <div class="hero__copy">
+
+        <p class="eyebrow">
+          Credit card fraud prevention
+        </p>
+
+        <h1>
+          Stronger defenses, faster decisions, deeper trust.
+        </h1>
+
+        <p class="lead">
+    AKATSUKI scores every payment using
+    transaction velocity,
+    device trust,
+    location distance,
+    merchant risk,
+    chargeback history,
+    and customer behavior.
+</p>
+
+        <div class="hero__actions">
+          <a class="button button--primary" href="/detect.html">
+            Detect Fraud Now
+          </a>
+
+          <a class="button button--outline" href="/records.html">
+            View Records
+          </a>
+        </div>
+
+      </div>
+
+      <div class="hero-visual">
+
+        <div class="hero-visual__image">
+
+          <img
+            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80"
+            alt="Fraud Detection"
+          />
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MAP SECTION -->
+
+    <section class="fraud-map">
+
+      <div class="section-heading section-heading--center">
+        <p class="eyebrow">
+          Global Fraud Tracking
+        </p>
+
+        <h2>
+          Live Fraud Detection Map
+        </h2>
+
+        <p class="lead">
+          Red markers show suspicious fraud activity
+          across different countries.
+        </p>
+      </div>
+
+      <div
+        id="map"
+        style="
+          height: 550px;
+          width: 100%;
+          border-radius: 20px;
+          overflow: hidden;
+          margin-top: 30px;
+        "
+      ></div>
+
+    </section>
+
+    <!-- METRICS -->
+
+    <section class="section section--tight">
+
+      <div class="metric-strip">
+
+        <article class="metric-card">
+          <span>Total records</span>
+          <strong data-stat="total">0</strong>
+        </article>
+
+        <article class="metric-card">
+          <span>Fraud alerts</span>
+          <strong data-stat="fraud_alerts">0</strong>
+        </article>
+
+        <article class="metric-card">
+          <span>Average risk</span>
+          <strong data-stat="avg_risk">0%</strong>
+        </article>
+
+        <article class="metric-card">
+          <span>Transaction volume</span>
+          <strong data-stat="volume">$0</strong>
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+
+    <div class="footer__inner">
+
+      <div>
+
+        <a class="brand" href="/">
+          <span class="brand__mark">A</span>
+
+          <span class="brand__name">
+            AKATSUKI
+            <span class="brand__sub">
+              Credit Card Fraud Detection
+            </span>
+          </span>
+        </a>
+
+        <p>
+          Credit card fraud detection with
+          explainable scoring,
+          saved records,
+          CSV export,
+          and support system.
+        </p>
+
+      </div>
+
+      <div class="footer__links">
+        <a href="/detect.html">Detection</a>
+        <a href="/records.html">Records</a>
+        <a href="/support.html">Support</a>
+      </div>
+
+    </div>
+
+  </footer>
+
+</div>
+
+<script src="/app.js"></script>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+  // MAP INITIALIZE
+
+  const map = L.map('map').setView([20, 0], 2);
+
+  // MAP TILES
+
+  L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      attribution: '© OpenStreetMap contributors'
+    }
+  ).addTo(map);
+
+  // FRAUD DATA
+
+  fetch('/api/fraud-map')
+
+    .then(response => response.json())
+
+    .then(data => {
+
+      const records = data.records;
+
+      records.forEach(tx => {
+
+        L.circleMarker(
+          [tx.lat, tx.lng],
+          {
+            radius: 10,
+            color: 'red',
+            fillColor: '#ff0000',
+            fillOpacity: 0.8
+          }
+        )
+
+        .addTo(map)
+
+        .bindPopup(
+          `
+          <b>Fraud Alert</b><br>
+          Risk Score: ${tx.risk}
+          `
+        );
+
+      });
+
+    })
+
+    .catch(error => {
+      console.log("Map loading error:", error);
+    });
+
+</script>
+
+</body>
+</html>
